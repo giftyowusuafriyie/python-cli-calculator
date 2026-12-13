@@ -39,6 +39,11 @@ class TestCalculate(unittest.TestCase):
         self.assertEqual(calculate("4", "*", "3"), 12.0)
         self.assertEqual(calculate("6", "/", "3"), 2.0)
 
+    def test_negative_and_padded_inputs(self):
+        # Extra spaces and negative values should work cleanly.
+        self.assertEqual(calculate(" -4 ", "*", "2"), -8.0)
+        self.assertEqual(calculate(" 10 ", "+", " 5 "), 15.0)
+
     def test_decimal_math(self):
         # Floats are slightly inexact in Python (0.1 + 0.2 != 0.3),
         # so we use assertAlmostEqual instead of assertEqual.
